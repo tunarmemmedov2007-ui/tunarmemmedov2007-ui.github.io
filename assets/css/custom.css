@@ -1,0 +1,259 @@
+/* Google Fonts used in custom.css */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap");
+
+/*--------------------------------------------------------------
+# Task 2: Typography
+--------------------------------------------------------------*/
+
+/* 2a. New font families for the whole website */
+:root {
+  --default-font: "Source Sans 3", sans-serif;
+  --heading-font: "Montserrat", sans-serif;
+}
+
+/* 2b. Headings h1-h6 */
+.hero .hero-content h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.section-title h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #6cc4f0;
+}
+
+.about .intro-content .headline {
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+h3,
+.resume .resume-item .resume-title,
+.services .service-content h3 {
+  color: #6cc4f0;
+  font-weight: 600;
+}
+
+h4,
+.resume .resume-item article h4,
+.portfolio .portfolio-card .portfolio-info h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.resume .resume-item article h5 {
+  font-size: 0.9rem;
+  background: transparent;
+  border: 1px solid #1387c1;
+  border-radius: 20px;
+  color: #6cc4f0;
+}
+
+h6 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* 2c. Paragraphs */
+main p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.hero .hero-content p,
+.about .intro-content p,
+.services .service-content p,
+.portfolio .portfolio-card .portfolio-info p {
+  color: #c9d9df;
+}
+
+.about .intro-content .lead {
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+/*--------------------------------------------------------------
+# Task 3: Buttons and links
+--------------------------------------------------------------*/
+
+/* 3a. Buttons */
+.hero .hero-actions .btn.btn-primary,
+.portfolio .btn-primary {
+  background: linear-gradient(135deg, #1387c1, #6cc4f0);
+  border-color: #6cc4f0;
+  color: #ffffff;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero .hero-actions .btn.btn-primary:hover,
+.portfolio .btn-primary:hover {
+  background: #6cc4f0;
+  border-color: #6cc4f0;
+  color: #0b1419;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(108, 196, 240, 0.4);
+}
+
+.hero .hero-actions .btn.btn-primary:active,
+.portfolio .btn-primary:active {
+  background: #0d6694;
+  border-color: #0d6694;
+  color: #ffffff;
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+.hero .hero-actions .btn.btn-outline,
+.about .intro-content .cta-group .btn-ghost {
+  background: transparent;
+  border: 2px solid #6cc4f0;
+  color: #6cc4f0;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero .hero-actions .btn.btn-outline:hover,
+.about .intro-content .cta-group .btn-ghost:hover {
+  background: #6cc4f0;
+  border-color: #6cc4f0;
+  color: #0b1419;
+}
+
+.hero .hero-actions .btn.btn-outline:active,
+.about .intro-content .cta-group .btn-ghost:active {
+  background: #0d6694;
+  border-color: #0d6694;
+  color: #ffffff;
+  transform: scale(0.96);
+}
+
+/* 3b. Links */
+a {
+  color: #6cc4f0;
+}
+
+a:hover {
+  color: #ffffff;
+}
+
+.services .service-link {
+  color: #6cc4f0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.services .service-link:hover,
+.footer .credits a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/*--------------------------------------------------------------
+# Task 4: Spacing and content blocks
+--------------------------------------------------------------*/
+
+/* About */
+.about {
+  padding: 90px 0;
+}
+
+.about .intro-content {
+  padding: 32px;
+  background-color: var(--surface-color);
+  border: 1px solid rgba(108, 196, 240, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.about .profile-figure .profile-photo {
+  border: 3px solid #1387c1;
+  border-radius: 24px;
+}
+
+/* Resume */
+.resume {
+  padding: 90px 0;
+}
+
+.resume .resume-item {
+  margin-bottom: 4rem;
+  padding: 28px;
+  background-color: var(--surface-color);
+  border: 1px solid rgba(108, 196, 240, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.resume .resume-item article {
+  margin-bottom: 2rem;
+  padding: 16px 18px;
+  background-color: rgba(19, 135, 193, 0.06);
+  border-radius: 10px;
+}
+
+/* Portfolio */
+.portfolio {
+  padding: 90px 0;
+}
+
+.portfolio .portfolio-filters {
+  margin-bottom: 45px;
+}
+
+.portfolio .portfolio-card {
+  margin-bottom: 10px;
+  border: 1px solid rgba(108, 196, 240, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.portfolio .portfolio-card .portfolio-info {
+  padding: 24px 26px;
+}
+
+/*--------------------------------------------------------------
+# Task 5: Two components (navigation bar, back to top button)
+--------------------------------------------------------------*/
+
+/* Navigation bar */
+.header {
+  background-color: rgba(11, 20, 25, 0.95);
+  border-bottom: 2px solid #1387c1;
+  padding: 10px 0;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 1200px) {
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+/* Back to top button */
+.scroll-top {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1387c1, #6cc4f0);
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(19, 135, 193, 0.5);
+}
+
+.scroll-top:hover {
+  background: #6cc4f0;
+}
