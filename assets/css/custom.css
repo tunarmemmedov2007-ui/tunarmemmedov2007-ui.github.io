@@ -497,3 +497,217 @@ a:hover {
     border-right: none;
   }
 }
+/*--------------------------------------------------------------
+# LW10 Complementary 1: Animated gradient background (Services)
+--------------------------------------------------------------*/
+.services {
+  background: linear-gradient(-45deg, #101a20, #0d3b52, #123f4f, #101a20);
+  background-size: 400% 400%;
+  animation: services-gradient 12s ease infinite;
+}
+
+@keyframes services-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+/*--------------------------------------------------------------
+# LW10 Complementary 2: Animated CSS shapes (About)
+--------------------------------------------------------------*/
+.about {
+  position: relative;
+}
+
+.about .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about .about-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about .shape {
+  position: absolute;
+  display: block;
+  opacity: 0.5;
+}
+
+/* Circle: floating */
+.about .shape-circle {
+  top: 80px;
+  left: 3%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1387c1, #6cc4f0);
+  animation: shape-float 5s ease-in-out infinite;
+}
+
+/* Triangle: rotating */
+.about .shape-triangle {
+  bottom: 60px;
+  right: 5%;
+  width: 0;
+  height: 0;
+  border-left: 45px solid transparent;
+  border-right: 45px solid transparent;
+  border-bottom: 80px solid #ffc857;
+  animation: shape-rotate 10s linear infinite;
+}
+
+/* Square: scaling */
+.about .shape-square {
+  top: 45%;
+  right: 2%;
+  width: 55px;
+  height: 55px;
+  border: 4px solid #3ecf8e;
+  border-radius: 8px;
+  animation: shape-scale 4s ease-in-out infinite;
+}
+
+@keyframes shape-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+@keyframes shape-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shape-scale {
+  0%,
+  100% {
+    transform: scale(1) rotate(45deg);
+  }
+
+  50% {
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+/*--------------------------------------------------------------
+# LW9 Complementary task 1: Lists (Services)
+--------------------------------------------------------------*/
+.services ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.services ul > li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+}
+
+.services ul > li::before {
+  content: "\25B8";
+  position: absolute;
+  left: 0;
+  color: #6cc4f0;
+  font-weight: 700;
+}
+
+.services ul ul {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px dashed rgba(108, 196, 240, 0.4);
+}
+
+.services ul ul > li {
+  padding-left: 22px;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  color: #c9d9df;
+}
+
+.services ul ul > li::before {
+  content: "\2022";
+  color: #ffc857;
+}
+
+.services ol {
+  list-style: none;
+  counter-reset: step;
+  padding-left: 0;
+}
+
+.services ol li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 44px;
+  margin-bottom: 14px;
+  line-height: 30px;
+}
+
+.services ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #1387c1;
+  color: #ffffff;
+  text-align: center;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+/*--------------------------------------------------------------
+# LW9 Complementary task 2: Table (Services)
+--------------------------------------------------------------*/
+.services .table {
+  border-color: rgba(108, 196, 240, 0.35);
+}
+
+.services .table th,
+.services .table td {
+  padding: 14px 18px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.services .table thead th {
+  background-color: #1387c1;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.services .table tbody td {
+  background-color: #141f26;
+}
+
+.services .table tbody tr:nth-child(even) td {
+  background-color: #1b3442;
+}
+
+.services .table tbody tr:hover td {
+  background-color: #0d6694;
+  color: #ffffff;
+}
