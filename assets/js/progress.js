@@ -3,7 +3,7 @@
 --------------------------------------------------------------*/
 
 // Task 1a-1c: the same 7 skills as in LW10 (total 360 XP)
-const skills = [
+const defaultSkills = [
   { id: 1, name: "Deep Learning (PyTorch)", status: "Planned", xp: 70 },
   { id: 2, name: "Big Data Processing", status: "Planned", xp: 60 },
   { id: 3, name: "Machine Learning (scikit-learn)", status: "In Progress", xp: 50 },
@@ -14,6 +14,51 @@ const skills = [
 ];
 
 const statuses = ["Planned", "In Progress", "Completed"];
+
+// Complementary: Local Storage key
+const storageKey = "tunarSkillStatuses";
+
+// Complementary 1b, 1c: loads saved statuses, or uses the default ones
+function loadSkills() {
+  // A copy of the default skills, so the original array stays unchanged
+  const list = defaultSkills.map(function (skill) {
+    return { id: skill.id, name: skill.name, status: skill.status, xp: skill.xp };
+  });
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+
+    if (Array.isArray(saved)) {
+      saved.forEach(function (item) {
+        const skill = list.find(function (s) {
+          return s.id === item.id;
+        });
+        if (skill && statuses.includes(item.status)) {
+          skill.status = item.status;
+        }
+      });
+    }
+  } catch (error) {
+    // Nothing saved or the data is broken: the default statuses stay
+  }
+
+  return list;
+}
+
+// Complementary 1a: saves the current statuses
+function saveSkills() {
+  const data = skills.map(function (skill) {
+    return { id: skill.id, status: skill.status };
+  });
+
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+  } catch (error) {
+    // Local Storage is not available, the module still works without it
+  }
+}
+
+const skills = loadSkills();
 
 // Each status has its own column (the ids in progress.html)
 const columnIds = {
@@ -170,6 +215,7 @@ function changeSkillStatus(id, newStatus) {
 
   if (skill) {
     skill.status = newStatus;
+    saveSkills();
     updateModule();
   }
 }
