@@ -98,21 +98,21 @@
             <i class="bi bi-stars"></i>
             <div>
               <span>Total XP</span>
-              <strong>140 XP</strong>
+              <strong id="total-xp">0 XP</strong>
             </div>
           </div>
           <div class="pm-info-card">
             <i class="bi bi-bar-chart-steps"></i>
             <div>
               <span>Level</span>
-              <strong>Level 2</strong>
+              <strong id="level">Level 1</strong>
             </div>
           </div>
           <div class="pm-info-card">
             <i class="bi bi-trophy"></i>
             <div>
               <span>Rank</span>
-              <strong>Trainee</strong>
+              <strong id="rank">Beginner</strong>
             </div>
           </div>
         </div><!-- End XP, Level and Rank -->
@@ -120,11 +120,11 @@
         <!-- XP Progress Bar -->
         <div class="pm-xp">
           <div class="pm-xp-header">
-            <span>Progress to Level 3</span>
-            <span>93% (140 / 150 XP)</span>
+            <span id="xp-progress-label">Progress to Level 2</span>
+            <span id="xp-progress-text">0% (0 / 50 XP)</span>
           </div>
           <div class="pm-xp-bar">
-            <div class="pm-xp-fill"></div>
+            <div class="pm-xp-fill" id="xp-fill"></div>
           </div>
         </div><!-- End XP Progress Bar -->
 
@@ -134,17 +134,17 @@
           <div class="pm-stat">
             <i class="bi bi-collection"></i>
             <span>Total Skills</span>
-            <strong>7</strong>
+            <strong id="total-skills">0</strong>
           </div>
           <div class="pm-stat">
             <i class="bi bi-check-circle"></i>
             <span>Completed Skills</span>
-            <strong>3</strong>
+            <strong id="completed-skills">0</strong>
           </div>
           <div class="pm-stat">
             <i class="bi bi-pie-chart"></i>
             <span>Completion Rate</span>
-            <strong>43%</strong>
+            <strong id="completion-rate">0%</strong>
           </div>
         </div><!-- End Statistics -->
 
@@ -156,73 +156,27 @@
           <div class="pm-column pm-planned">
             <div class="pm-column-header">
               <h4><i class="bi bi-calendar3"></i> Planned</h4>
-              <span class="pm-count">2 skills</span>
+              <span class="pm-count" id="planned-count">0 skills</span>
             </div>
-            <div class="pm-card">
-              <h5>Deep Learning (PyTorch)</h5>
-              <div class="pm-card-footer">
-                <span class="pm-status">Planned</span>
-                <span class="pm-xp-value">70 XP</span>
-              </div>
-            </div>
-            <div class="pm-card">
-              <h5>Big Data Processing</h5>
-              <div class="pm-card-footer">
-                <span class="pm-status">Planned</span>
-                <span class="pm-xp-value">60 XP</span>
-              </div>
-            </div>
+            <div class="pm-card-list" id="planned-list"></div>
           </div>
 
           <!-- In Progress -->
           <div class="pm-column pm-in-progress">
             <div class="pm-column-header">
               <h4><i class="bi bi-arrow-repeat"></i> In Progress</h4>
-              <span class="pm-count">2 skills</span>
+              <span class="pm-count" id="in-progress-count">0 skills</span>
             </div>
-            <div class="pm-card">
-              <h5>Machine Learning (scikit-learn)</h5>
-              <div class="pm-card-footer">
-                <span class="pm-status">In Progress</span>
-                <span class="pm-xp-value">50 XP</span>
-              </div>
-            </div>
-            <div class="pm-card">
-              <h5>SQL Databases</h5>
-              <div class="pm-card-footer">
-                <span class="pm-status">In Progress</span>
-                <span class="pm-xp-value">40 XP</span>
-              </div>
-            </div>
+            <div class="pm-card-list" id="in-progress-list"></div>
           </div>
 
           <!-- Completed -->
           <div class="pm-column pm-completed">
             <div class="pm-column-header">
               <h4><i class="bi bi-check2-circle"></i> Completed</h4>
-              <span class="pm-count">3 skills</span>
+              <span class="pm-count" id="completed-count">0 skills</span>
             </div>
-            <div class="pm-card">
-              <h5>Python Programming</h5>
-              <div class="pm-card-footer">
-                <span class="pm-status">Completed</span>
-                <span class="pm-xp-value">45 XP</span>
-              </div>
-            </div>
-            <div class="pm-card">
-              <h5>Data Analysis (pandas)</h5>
-              <div class="pm-card-footer">
-                <span class="pm-status">Completed</span>
-                <span class="pm-xp-value">55 XP</span>
-              </div>
-            </div>
-            <div class="pm-card">
-              <h5>Data Visualization</h5>
-              <div class="pm-card-footer">
-                <span class="pm-status">Completed</span>
-                <span class="pm-xp-value">40 XP</span>
-              </div>
-            </div>
+            <div class="pm-card-list" id="completed-list"></div>
           </div>
 
         </div><!-- End Skill Kanban Board -->
@@ -276,6 +230,9 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- Progress Module JS File -->
+  <script src="assets/js/progress.js"></script>
 
 </body>
 
